@@ -1,7 +1,6 @@
 # REST API
 
-<small><b>Owner:</b> @RomeoCavazza &nbsp; | &nbsp; <b>Last verified:</b> 2026-07-28</small>
-
+<small><b>Owner:</b> @RomeoCavazza &nbsp; | &nbsp; <b>Last verified:</b> 2026-08-03</small>
 
 The Rust server owns authentication, authorization and domain validation. JSON
 clients must treat its response and stable error codes as authoritative.
@@ -15,6 +14,8 @@ clients must treat its response and stable error codes as authoritative.
 - Team resources require Observer, Responder or Manager capabilities depending
   on the operation; role names are not inferred client-side.
 - Secrets are accepted only by connection write endpoints and never returned.
+- Unauthenticated `/api/auth/*` routes carry a per-caller budget (20 attempts
+  per 5 minutes by default). Exhausting it returns `429` with `Retry-After`.
 
 ## Surface by capability
 
@@ -27,7 +28,11 @@ clients must treat its response and stable error codes as authoritative.
 | releases                 | `/api/releases/*`                                        | member/Responder/Manager |
 | direct messages and GIFs | `/api/private-messages`, `/api/giphy/search`             | JWT + shared Team        |
 | integrations and rules   | `/api/teams/{id}/service-connections/*`, `/automation-*` | Manager                  |
-| inbound automation       | `/webhooks/github/{connection_id}`                       | signed HMAC              |
+| inbound automation       | `/webhooks/{github,gitlab,generic,alertmanager}/{id}`    | HMAC / token / bearer    |
+
+The one route absent from the table below is `GET /ws`: it upgrades to a
+WebSocket and authenticates in-band, so its contract lives in the
+[WebSocket reference](websocket.md) rather than here.
 
 ## Complete endpoint catalogue
 
@@ -53,6 +58,9 @@ clients must treat its response and stable error codes as authoritative.
 | `DELETE` | `/api/teams/{team_id}`                                                      | Manager    | Delete a Team and its owned resources.                                     |
 | `POST`   | `/api/teams/{team_id}/leave`                                                | JWT        | Leave a Team; its Manager must transfer ownership first.                   |
 | `PUT`    | `/api/teams/{team_id}/manager`                                              | Manager    | Atomically transfer the single Manager role.                               |
+| `GET`    | `/api/teams/{team_id}/channels`                                             | Member     | List Team channels. No client surface consumes this yet.                   |
+| `POST`   | `/api/teams/{team_id}/channels`                                             | Responder  | Create a Team channel. No client surface consumes this yet.                |
+| `DELETE` | `/api/teams/{team_id}/channels/{channel_id}`                                | Manager    | Delete a Team channel. No client surface consumes this yet.                |
 | `GET`    | `/api/teams/{team_id}/invitation`                                           | Manager    | Read the invitation code.                                                  |
 | `GET`    | `/api/teams/{team_id}/members`                                              | Member     | List members, roles and presence data.                                     |
 | `PUT`    | `/api/teams/{team_id}/members/{user_id}/role`                               | Manager    | Set an Observer or Responder role.                                         |
@@ -80,8 +88,6 @@ clients must treat its response and stable error codes as authoritative.
 | `DELETE` | `/api/releases/{id}/incidents/{incident_id}/link`                           | Manager    | Unlink an Incident.                                                        |
 | `GET`    | `/api/teams/{team_id}/service-connections`                                  | Manager    | List connection metadata without secret material.                          |
 | `PUT`    | `/api/teams/{team_id}/service-connections/by-service/{service}`             | Manager    | Configure a catalogue-driven service connection.                           |
-| `PUT`    | `/api/teams/{team_id}/service-connections/github`                           | Manager    | Configure GitHub credentials or webhook signing.                           |
-| `PUT`    | `/api/teams/{team_id}/service-connections/http`                             | Manager    | Configure a bounded HTTP notification destination.                         |
 | `POST`   | `/api/teams/{team_id}/service-connections/by-service/{service}/oauth/start` | Manager    | Start service OAuth with state and PKCE.                                   |
 | `POST`   | `/api/teams/{team_id}/service-connections/{connection_id}/oauth/refresh`    | Manager    | Rotate encrypted GitHub OAuth credentials.                                 |
 | `POST`   | `/api/teams/{team_id}/service-connections/{connection_id}/test`             | Manager    | Test an HTTP connection without exposing its endpoint.                     |
@@ -92,6 +98,10 @@ clients must treat its response and stable error codes as authoritative.
 | `DELETE` | `/api/teams/{team_id}/automation-rules/{rule_id}`                           | Manager    | Delete a rule while preserving run history.                                |
 | `GET`    | `/api/teams/{team_id}/automation-runs`                                      | Manager    | List Automation executions and outcomes.                                   |
 | `POST`   | `/webhooks/github/{connection_id}`                                          | HMAC       | Receive a size-limited, signed GitHub event idempotently.                  |
+| `POST`   | `/webhooks/gitlab/{connection_id}`                                          | Token      | Receive a size-limited GitLab event idempotently.                          |
+| `POST`   | `/webhooks/generic/{connection_id}`                                         | Token      | Receive a bounded provider-neutral JSON event (64 KiB, normalized fields). |
+| `POST`   | `/webhooks/alertmanager/{connection_id}`                                    | Bearer     | Receive a bounded Alertmanager group (1 MiB); each alert is a transition.  |
+| `GET`    | `/metrics`                                                                  | Public     | Prometheus exposition for the Alertmanager webhook counters.               |
 
 Route wiring in `server/src/handlers/` is the implementation authority. Update
 this catalogue in the same pull request whenever that surface changes.
