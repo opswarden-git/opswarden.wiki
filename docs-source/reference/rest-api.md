@@ -58,9 +58,6 @@ WebSocket and authenticates in-band, so its contract lives in the
 | `DELETE` | `/api/teams/{team_id}`                                                      | Manager    | Delete a Team and its owned resources.                                     |
 | `POST`   | `/api/teams/{team_id}/leave`                                                | JWT        | Leave a Team; its Manager must transfer ownership first.                   |
 | `PUT`    | `/api/teams/{team_id}/manager`                                              | Manager    | Atomically transfer the single Manager role.                               |
-| `GET`    | `/api/teams/{team_id}/channels`                                             | Member     | List Team channels. No client surface consumes this yet.                   |
-| `POST`   | `/api/teams/{team_id}/channels`                                             | Responder  | Create a Team channel. No client surface consumes this yet.                |
-| `DELETE` | `/api/teams/{team_id}/channels/{channel_id}`                                | Manager    | Delete a Team channel. No client surface consumes this yet.                |
 | `GET`    | `/api/teams/{team_id}/invitation`                                           | Manager    | Read the invitation code.                                                  |
 | `GET`    | `/api/teams/{team_id}/members`                                              | Member     | List members, roles and presence data.                                     |
 | `PUT`    | `/api/teams/{team_id}/members/{user_id}/role`                               | Manager    | Set an Observer or Responder role.                                         |
