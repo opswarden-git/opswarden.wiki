@@ -1,7 +1,6 @@
 # OpsWarden documentation
 
-<small><b>Owner:</b> @RomeoCavazza &nbsp; | &nbsp; <b>Last verified:</b> 2026-07-28</small>
-
+<small><b>Owner:</b> @RomeoCavazza &nbsp; | &nbsp; <b>Last verified:</b> 2026-08-25</small>
 
 OpsWarden is a real-time incident and release coordination platform. This site
 explains how to run it, reason about it and change it without having to read the
@@ -11,46 +10,46 @@ repository from top to bottom.
 
 - :material-rocket-launch-outline:{ .lg .middle } **Getting started**
 
-    ---
+  ***
 
-    Start the full stack or an individual client, then verify the services.
+  Start the full stack or an individual client, then verify the services.
 
-    [:octicons-arrow-right-24: Getting started](getting-started.md)
+  [:octicons-arrow-right-24: Getting started](getting-started.md)
 
 - :material-hexagon-multiple-outline:{ .lg .middle } **Architecture**
 
-    ---
+  ***
 
-    Follow one dependency rule from the domain to HTTP, PostgreSQL and WebSocket.
+  Follow one dependency rule from the domain to HTTP, PostgreSQL and WebSocket.
 
-    [:octicons-arrow-right-24: Architecture](architecture/index.md)
+  [:octicons-arrow-right-24: Architecture](architecture/index.md)
 
 - :material-api:{ .lg .middle } **Integrate with it**
 
-    ---
+  ***
 
-    Use the REST surface and the versioned real-time event contract.
+  Use the REST surface and the versioned real-time event contract.
 
-    [:octicons-arrow-right-24: API reference](reference/rest-api.md)
+  [:octicons-arrow-right-24: API reference](reference/rest-api.md)
 
 - :material-palette-outline:{ .lg .middle } **Build consistent interfaces**
 
-    ---
+  ***
 
-    Apply the product tokens, component rules and accessibility contract.
+  Apply the product tokens, component rules and accessibility contract.
 
-    [:octicons-arrow-right-24: UI guidelines](design/ui-guidelines.md)
+  [:octicons-arrow-right-24: UI guidelines](design/ui-guidelines.md)
 
 </div>
 
 **Documentation map**
 
-| If you want to…                | Start here                                   |
-| ------------------------------ | -------------------------------------------- |
-| run or demo the product        | [Get started](getting-started.md)            |
-| locate business logic          | [Architecture](architecture/index.md)        |
-| understand persisted relations | [Data model](reference/data-model.md)        |
-| consume real-time events       | [WebSocket protocol](reference/websocket.md) |
-| create or review UI            | [UI guidelines](design/ui-guidelines.md)     |
-| submit a safe change           | [Contributing](contributing/index.md)        |
-
+| If you want to…                 | Start here                                                                  |
+| ------------------------------- | --------------------------------------------------------------------------- |
+| run or demo the product         | [Get started](getting-started.md)                                           |
+| locate business logic           | [Architecture](architecture/index.md)                                       |
+| understand persisted relations  | [Data model](reference/data-model.md)                                       |
+| consume real-time events        | [WebSocket protocol](reference/websocket.md)                                |
+| inspect source-derived surfaces | [Generated inventory](https://opswarden-git.github.io/opswarden/inventory/) |
+| create or review UI             | [UI guidelines](design/ui-guidelines.md)                                    |
+| submit a safe change            | [Contributing](contributing/index.md)                                       |

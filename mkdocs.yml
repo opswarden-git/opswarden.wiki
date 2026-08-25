@@ -33,11 +33,14 @@ nav:
   - Home: index.md
   - Getting Started: getting-started.md
   - Architecture: architecture/index.md
+  - Product contracts:
+      - Frontend composition: architecture/frontend-composition.md
   - Reference:
       - reference/index.md
       - Data model: reference/data-model.md
       - REST API: reference/rest-api.md
       - WebSocket protocol: reference/websocket.md
+      - Generated inventory: https://opswarden-git.github.io/opswarden/inventory/
   - Design:
       - design/index.md
       - UI guidelines: design/ui-guidelines.md

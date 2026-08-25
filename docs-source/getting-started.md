@@ -1,7 +1,6 @@
 # Get started
 
-<small><b>Owner:</b> @RomeoCavazza &nbsp; | &nbsp; <b>Last verified:</b> 2026-07-28</small>
-
+<small><b>Owner:</b> @RomeoCavazza &nbsp; | &nbsp; <b>Last verified:</b> 2026-08-25</small>
 
 ## Requirements
 
@@ -108,7 +107,7 @@ Tagged releases rebuild and publish the desktop artifacts through CI.
     Run these commands from the repository root:
 
     ```bash
-    npm install
+    npm ci
     npm run dev --workspace client-web           # http://localhost:4242
     npm run build --workspace client-web
     npm run lint --workspace client-web          # ESLint, blocking

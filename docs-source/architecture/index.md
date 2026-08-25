@@ -1,7 +1,6 @@
 # Architecture
 
-<small><b>Owner:</b> @RomeoCavazza &nbsp; | &nbsp; <b>Last verified:</b> 2026-07-28</small>
-
+<small><b>Owner:</b> @RomeoCavazza &nbsp; | &nbsp; <b>Last verified:</b> 2026-08-25</small>
 
 OpsWarden is a modular hexagonal monolith. Business rules stay in one Rust
 process; web and desktop clients consume the same HTTP and WebSocket contracts.
@@ -63,7 +62,8 @@ opswarden/
 ├── client-web/           # Next.js interface and shared client behavior
 ├── client-desktop/       # Tauri URL-mode shell, tray and notifications
 ├── contracts/            # cross-client capabilities
-├── docs/                 # source for this technical portal
+├── docs/                 # ADR, integration guides and release evidence
+├── tooling/inventory/    # source-derived product inventory
 ├── .github/workflows/    # CI, documentation and release pipelines
 ├── docker-compose.yml    # db, server, desktop packager and web delivery
 ├── Cargo.toml            # Cargo workspace

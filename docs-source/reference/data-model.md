@@ -1,7 +1,6 @@
 # Data model
 
-<small><b>Owner:</b> @RomeoCavazza &nbsp; | &nbsp; <b>Last verified:</b> 2026-07-28</small>
-
+<small><b>Owner:</b> @RomeoCavazza &nbsp; | &nbsp; <b>Last verified:</b> 2026-08-25</small>
 
 The versioned migrations in `server/migrations/` are the executable source of
 truth. This view explains the relations a contributor needs before changing a
@@ -15,6 +14,7 @@ erDiagram
     TEAMS ||--o{ INCIDENTS : owns
     USERS o|--o{ INCIDENTS : assigned
     INCIDENTS ||--o{ TIMELINE_ENTRIES : records
+    TIMELINE_ENTRIES ||--o{ TIMELINE_ENTRY_ATTACHMENTS : owns
     TIMELINE_ENTRIES ||--o{ TIMELINE_REACTIONS : receives
     INCIDENTS ||--o{ INCIDENT_EVENTS : audits
     TEAMS ||--o{ RELEASES : owns
@@ -23,6 +23,8 @@ erDiagram
     INCIDENTS ||--o{ RELEASE_INCIDENTS : blocks
     USERS ||--o{ PRIVATE_MESSAGES : sends
     USERS ||--o{ PRIVATE_MESSAGES : receives
+    PRIVATE_MESSAGES ||--o{ PRIVATE_MESSAGE_ATTACHMENTS : owns
+    PRIVATE_MESSAGES ||--o{ PRIVATE_MESSAGE_REACTIONS : receives
     TEAMS ||--o{ SERVICE_CONNECTIONS : configures
     SERVICE_CONNECTIONS ||--o{ SERVICE_CONNECTION_SECRETS : protects
     TEAMS ||--o{ AUTOMATION_RULES : owns
@@ -39,6 +41,8 @@ erDiagram
 - Connection secrets are encrypted separately from displayable metadata.
 - Webhook delivery identifiers and automation runs preserve idempotency and audit history.
 - Revoked JWT identifiers persist logout invalidation.
+- Conversation attachments inherit the authorization and deletion boundary of
+  their parent message and are served through authenticated download routes.
 
 When a migration changes one of these rules, update the domain invariant, its
 integration tests and this page in the same pull request.
