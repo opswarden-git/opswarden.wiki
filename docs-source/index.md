@@ -1,39 +1,18 @@
-# OpsWarden
+# OpsWarden documentation
 
-Run the platform, inspect its source-derived contracts and change it safely.
+OpsWarden coordinates incidents, releases and automated responses in a shared
+operational workspace.
 
-<div class="grid cards" markdown>
+## Use this documentation
 
-- :material-view-dashboard-outline:{ .lg .middle } **Product inventory**
+- [Get started](getting-started.md) to run the pinned development stack.
+- [Browse the product inventory](inventory/index.md) for roles, routes, events,
+  data, automation and interface contracts generated from the source tree.
+- [Understand the architecture](architecture/index.md) before changing runtime
+  boundaries or deployment behavior.
+- [Use the reference](reference/index.md) for REST, WebSocket and data contracts.
+- [Contribute](contributing/index.md) with the repository-owned checks and
+  migration policy.
 
-    ***
-
-    Routes, roles, events, data, automations, UI primitives and copy, generated directly from the code.
-
-    [:octicons-arrow-right-24: Open inventory](https://opswarden-git.github.io/opswarden/inventory/)
-
-- :material-rocket-launch-outline:{ .lg .middle } **Get started**
-
-    ***
-
-    Start the stack or one client, then verify every service.
-
-    [:octicons-arrow-right-24: Run OpsWarden](getting-started.md)
-
-- :material-hexagon-multiple-outline:{ .lg .middle } **Architecture**
-
-    ***
-
-    Understand the dependency rule, repository boundaries and runtime flow.
-
-    [:octicons-arrow-right-24: Read architecture](architecture/index.md)
-
-- :material-source-branch:{ .lg .middle } **Contribute**
-
-    ***
-
-    Follow the checks and review contract enforced on every change.
-
-    [:octicons-arrow-right-24: Contribution guide](contributing/index.md)
-
-</div>
+The sidebar is the canonical map. Search covers both written guides and the
+generated product inventory.

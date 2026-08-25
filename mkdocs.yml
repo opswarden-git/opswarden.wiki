@@ -1,9 +1,6 @@
 site_name: OpsWarden Documentation
 site_description: Technical and product documentation for the OpsWarden incident management platform.
 site_url: https://opswarden-git.github.io/opswarden/
-repo_url: https://github.com/opswarden-git/opswarden
-repo_name: opswarden-git/opswarden
-edit_uri: edit/main/
 docs_dir: docs
 site_dir: site
 
@@ -17,8 +14,9 @@ theme:
     code: JetBrains Mono
   features:
     - content.code.copy
-    - navigation.tabs
-    - navigation.tabs.sticky
+    - navigation.expand
+    - navigation.path
+    - navigation.sections
     - navigation.top
     - navigation.indexes
     - search.highlight
@@ -30,9 +28,24 @@ theme:
       accent: custom
 
 nav:
-  - Home: index.md
-  - Inventory: https://opswarden-git.github.io/opswarden/inventory/
-  - Getting Started: getting-started.md
+  - Overview: index.md
+  - Get started: getting-started.md
+  - Product inventory:
+      - Inventory overview: inventory/index.md
+      - Authorization:
+          - Roles and capabilities: inventory/capabilities.md
+      - Platform:
+          - HTTP routes: inventory/api.md
+          - Events and realtime: inventory/events.md
+          - Data and lifecycles: inventory/data.md
+          - Automation catalogue: inventory/automations.md
+      - Product:
+          - Conversations: inventory/conversations.md
+          - Interface primitives: inventory/ui.md
+      - Quality:
+          - Error catalogue: inventory/errors.md
+          - DOM contracts: inventory/contracts.md
+          - Copy budget: inventory/i18n.md
   - Architecture: architecture/index.md
   - Reference:
       - reference/index.md
