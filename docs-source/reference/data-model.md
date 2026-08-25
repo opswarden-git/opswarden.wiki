@@ -1,7 +1,5 @@
 # Data model
 
-<small><b>Owner:</b> @RomeoCavazza &nbsp; | &nbsp; <b>Last verified:</b> 2026-08-25</small>
-
 The versioned migrations in `server/migrations/` are the executable source of
 truth. This view explains the relations a contributor needs before changing a
 use case.

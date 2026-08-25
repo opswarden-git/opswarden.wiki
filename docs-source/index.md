@@ -1,55 +1,39 @@
-# OpsWarden documentation
+# OpsWarden
 
-<small><b>Owner:</b> @RomeoCavazza &nbsp; | &nbsp; <b>Last verified:</b> 2026-08-25</small>
-
-OpsWarden is a real-time incident and release coordination platform. This site
-explains how to run it, reason about it and change it without having to read the
-repository from top to bottom.
+Run the platform, inspect its source-derived contracts and change it safely.
 
 <div class="grid cards" markdown>
 
-- :material-rocket-launch-outline:{ .lg .middle } **Getting started**
+- :material-view-dashboard-outline:{ .lg .middle } **Product inventory**
 
     ***
 
-    Start the full stack or an individual client, then verify the services.
+    Routes, roles, events, data, automations, UI primitives and copy, generated directly from the code.
 
-    [:octicons-arrow-right-24: Getting started](getting-started.md)
+    [:octicons-arrow-right-24: Open inventory](https://opswarden-git.github.io/opswarden/inventory/)
+
+- :material-rocket-launch-outline:{ .lg .middle } **Get started**
+
+    ***
+
+    Start the stack or one client, then verify every service.
+
+    [:octicons-arrow-right-24: Run OpsWarden](getting-started.md)
 
 - :material-hexagon-multiple-outline:{ .lg .middle } **Architecture**
 
     ***
 
-    Follow one dependency rule from the domain to HTTP, PostgreSQL and WebSocket.
+    Understand the dependency rule, repository boundaries and runtime flow.
 
-    [:octicons-arrow-right-24: Architecture](architecture/index.md)
+    [:octicons-arrow-right-24: Read architecture](architecture/index.md)
 
-- :material-api:{ .lg .middle } **Integrate with it**
-
-    ***
-
-    Use the REST surface and the versioned real-time event contract.
-
-    [:octicons-arrow-right-24: API reference](reference/rest-api.md)
-
-- :material-palette-outline:{ .lg .middle } **Build consistent interfaces**
+- :material-source-branch:{ .lg .middle } **Contribute**
 
     ***
 
-    Apply the product tokens, component rules and accessibility contract.
+    Follow the checks and review contract enforced on every change.
 
-    [:octicons-arrow-right-24: UI guidelines](design/ui-guidelines.md)
+    [:octicons-arrow-right-24: Contribution guide](contributing/index.md)
 
 </div>
-
-**Documentation map**
-
-| If you want to…                 | Start here                                                                  |
-| ------------------------------- | --------------------------------------------------------------------------- |
-| run or demo the product         | [Get started](getting-started.md)                                           |
-| locate business logic           | [Architecture](architecture/index.md)                                       |
-| understand persisted relations  | [Data model](reference/data-model.md)                                       |
-| consume real-time events        | [WebSocket protocol](reference/websocket.md)                                |
-| inspect source-derived surfaces | [Generated inventory](https://opswarden-git.github.io/opswarden/inventory/) |
-| create or review UI             | [UI guidelines](design/ui-guidelines.md)                                    |
-| submit a safe change            | [Contributing](contributing/index.md)                                       |

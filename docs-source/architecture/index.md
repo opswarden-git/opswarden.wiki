@@ -1,7 +1,5 @@
 # Architecture
 
-<small><b>Owner:</b> @RomeoCavazza &nbsp; | &nbsp; <b>Last verified:</b> 2026-08-25</small>
-
 OpsWarden is a modular hexagonal monolith. Business rules stay in one Rust
 process; web and desktop clients consume the same HTTP and WebSocket contracts.
 The cloud showcase remains in the separate `opswarden-ops` repository.

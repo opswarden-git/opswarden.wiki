@@ -1,7 +1,5 @@
 # REST API
 
-<small><b>Owner:</b> @RomeoCavazza &nbsp; | &nbsp; <b>Last verified:</b> 2026-08-25</small>
-
 The Rust server owns authentication, authorization and domain validation. JSON
 clients must treat its response and stable error codes as authoritative.
 

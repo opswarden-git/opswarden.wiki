@@ -1,7 +1,5 @@
 # Design
 
-<small><b>Owner:</b> @RomeoCavazza &nbsp; | &nbsp; <b>Last verified:</b> 2026-08-25</small>
-
 Visual and interaction standards for a consistent OpsWarden experience.
 
 <div class="grid cards" markdown>

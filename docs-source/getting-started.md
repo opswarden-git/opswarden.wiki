@@ -1,7 +1,5 @@
 # Get started
 
-<small><b>Owner:</b> @RomeoCavazza &nbsp; | &nbsp; <b>Last verified:</b> 2026-08-25</small>
-
 ## Requirements
 
 The shortest path needs Docker with Compose. Native development additionally
