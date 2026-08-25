@@ -37,6 +37,7 @@ html { scroll-padding-top: 4.5rem; }
 }
 .md-search__form:hover { background: var(--ops-panel-strong); }
 .md-sidebar--primary { border-right: 1px solid var(--ops-border); }
+.md-sidebar--secondary { display: none !important; }
 .md-nav { font-size: 0.66rem; }
 .md-nav__title {
   background: transparent !important;
@@ -55,9 +56,12 @@ html { scroll-padding-top: 4.5rem; }
   font-weight: 700;
   letter-spacing: 0.02em;
 }
-.md-main__inner:has(.inventory-doc) .md-sidebar--secondary { display: none; }
 .md-main__inner:has(.inventory-doc) .md-content { max-width: none; }
-.md-content__inner { margin: 0 1.8rem 3rem; padding-top: 2rem; }
+.md-content__inner {
+  max-width: 52rem;
+  margin: 0 auto 3rem;
+  padding: 2rem 1.2rem 0;
+}
 .md-typeset { color: #d5d6da; font-size: 0.72rem; line-height: 1.68; }
 .md-typeset h1 {
   margin-bottom: 1rem;
@@ -108,14 +112,6 @@ html { scroll-padding-top: 4.5rem; }
   color: var(--inventory-text);
 }
 .inventory-doc .inventory-heading { max-width: 52rem; margin-bottom: 1.4rem; }
-.inventory-doc .inventory-kicker {
-  margin: 0 0 0.4rem;
-  color: var(--ops-gold);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
 .md-typeset .inventory-doc h1 { margin: 0; }
 .inventory-doc .intro {
   margin: 0.65rem 0 0;
@@ -161,7 +157,7 @@ html { scroll-padding-top: 4.5rem; }
 }
 .inventory-doc .capture-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.65rem;
   align-items: start;
 }
@@ -333,10 +329,9 @@ html { scroll-padding-top: 4.5rem; }
   .md-sidebar--primary > .md-sidebar__scrollwrap > .md-sidebar__inner > .md-nav > .md-nav__title {
     display: none;
   }
-  .md-content:has(.inventory-doc) .md-content__inner { max-width: none; }
+  .md-content:has(.inventory-doc) .md-content__inner { max-width: 68rem; }
 }
 @media screen and (max-width: 60em) {
   .md-sidebar--primary { border-right: 0; }
-  .md-content__inner { margin-inline: 0.8rem; }
-  .inventory-doc .capture-grid { grid-template-columns: minmax(0, 1fr); }
+  .md-content__inner { padding-inline: 1rem; }
 }

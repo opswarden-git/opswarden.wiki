@@ -1,4 +1,4 @@
-# OpsWarden documentation
+# OpsWarden
 
 OpsWarden coordinates incidents, releases and automated responses in a shared
 operational workspace.

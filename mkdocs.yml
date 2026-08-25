@@ -1,4 +1,4 @@
-site_name: OpsWarden Documentation
+site_name: Wiki
 site_description: Technical and product documentation for the OpsWarden incident management platform.
 site_url: https://opswarden-git.github.io/opswarden/
 docs_dir: docs
@@ -21,7 +21,6 @@ theme:
     - navigation.indexes
     - search.highlight
     - search.suggest
-    - toc.follow
   palette:
     - scheme: slate
       primary: custom
@@ -30,32 +29,29 @@ theme:
 nav:
   - Overview: index.md
   - Get started: getting-started.md
-  - Product inventory:
-      - Inventory overview: inventory/index.md
-      - Authorization:
-          - Roles and capabilities: inventory/capabilities.md
-      - Platform:
-          - HTTP routes: inventory/api.md
-          - Events and realtime: inventory/events.md
-          - Data and lifecycles: inventory/data.md
-          - Automation catalogue: inventory/automations.md
-      - Product:
-          - Conversations: inventory/conversations.md
-          - Interface primitives: inventory/ui.md
-      - Quality:
-          - Error catalogue: inventory/errors.md
-          - DOM contracts: inventory/contracts.md
-          - Copy budget: inventory/i18n.md
-  - Architecture: architecture/index.md
-  - Reference:
-      - reference/index.md
+  - Product:
+      - Product overview: inventory/index.md
+      - Roles and permissions: inventory/capabilities.md
+      - Conversations: inventory/conversations.md
+      - Automations: inventory/automations.md
+  - Architecture:
+      - Architecture overview: architecture/index.md
       - Data model: reference/data-model.md
+      - Data and lifecycles: inventory/data.md
+      - Events and realtime: inventory/events.md
+  - API reference:
+      - API overview: reference/index.md
       - REST API: reference/rest-api.md
+      - HTTP routes: inventory/api.md
       - WebSocket protocol: reference/websocket.md
-  - Design:
-      - design/index.md
+      - Error catalogue: inventory/errors.md
+  - Interface:
+      - Interface overview: design/index.md
       - UI guidelines: design/ui-guidelines.md
       - Design system: design/design-system.md
+      - Primitives and tokens: inventory/ui.md
+      - Copy budget: inventory/i18n.md
+      - DOM contracts: inventory/contracts.md
   - Contributing: contributing/index.md
 
 plugins:
