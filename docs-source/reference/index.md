@@ -1,31 +1,25 @@
-# Reference
+# API reference
 
-Technical contracts that clients and integrations depend on.
+The contracts clients and integrations depend on. The written specs come first;
+the two boards below them are generated from the server source.
 
 <div class="grid cards" markdown>
 
-- :material-database-outline:{ .lg .middle } **Data model**
+-   **[REST API](rest-api.md)**
 
-    ***
+    Authentication, authorization and domain validation, endpoint by endpoint.
 
-    Entity relations, migrations and invariants worth protecting.
+-   **[WebSocket protocol](websocket.md)**
 
-    [:octicons-arrow-right-24: Data model](data-model.md)
+    Real-time event envelopes, delivery scopes, authorization and reconnection.
 
-- :material-api:{ .lg .middle } **REST API**
+-   **[HTTP routes](../inventory/api.md)**
 
-    ***
+    Every route, its verb, whether it sits behind authentication and the body
+    ceiling it accepts.
 
-    Every endpoint, its access level and the stable error contract.
+-   **[Error catalogue](../inventory/errors.md)**
 
-    [:octicons-arrow-right-24: REST API](rest-api.md)
-
-- :material-broadcast:{ .lg .middle } **WebSocket protocol**
-
-    ***
-
-    Real-time event envelopes, scoping, authorization and reconnection.
-
-    [:octicons-arrow-right-24: WebSocket protocol](websocket.md)
+    Every DomainError variant, its stable code and the HTTP status it produces.
 
 </div>

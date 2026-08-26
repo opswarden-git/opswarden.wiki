@@ -14,9 +14,7 @@ theme:
     code: JetBrains Mono
   features:
     - content.code.copy
-    - navigation.expand
     - navigation.path
-    - navigation.sections
     - navigation.top
     - navigation.indexes
     - search.highlight
@@ -42,8 +40,8 @@ nav:
   - API reference:
       - API overview: reference/index.md
       - REST API: reference/rest-api.md
-      - HTTP routes: inventory/api.md
       - WebSocket protocol: reference/websocket.md
+      - HTTP routes: inventory/api.md
       - Error catalogue: inventory/errors.md
   - Interface:
       - Interface overview: design/index.md

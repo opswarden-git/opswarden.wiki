@@ -21,6 +21,18 @@
   --ops-warning: #9a6700;
   --ops-danger: #cf222e;
   --ops-success: #1a7f37;
+
+  /* Échelle typographique. Racine Material = 20px, donc 1rem = 20px.
+     Amplitude h1/plancher = 2.5x. Rien ne descend sous 12px. */
+  --ops-fs-h1: clamp(1.4rem, 2.6vw, 1.6rem); /* 28 -> 32px */
+  --ops-fs-h2: 1.1rem;                       /* 22px */
+  --ops-fs-h3: 0.9rem;                       /* 18px */
+  --ops-fs-lead: 0.8rem;                     /* 16px */
+  --ops-fs-body: 0.8rem;                     /* 16px */
+  --ops-fs-sm: 0.7rem;                       /* 14px */
+  --ops-fs-xs: 0.65rem;                      /* 13px */
+  --ops-fs-micro: 0.6rem;                    /* 12px — plancher absolu */
+  --ops-fs-stat: 1.2rem;                     /* 24px */
 }
 
 html { scroll-padding-top: 4.5rem; }
@@ -29,69 +41,236 @@ html { scroll-padding-top: 4.5rem; }
 .md-header__inner { min-height: 3.4rem; }
 .md-header__button.md-logo img,
 .md-header__button.md-logo svg { width: 1.55rem; height: 1.55rem; }
-.md-header__title { font-size: 0.72rem; }
+.md-header__title { font-size: var(--ops-fs-sm); }
 .md-search__form {
   border: 1px solid var(--ops-border);
   border-radius: 0.45rem;
   background: var(--ops-panel);
 }
 .md-search__form:hover { background: var(--ops-panel-strong); }
-.md-sidebar--primary { border-right: 1px solid var(--ops-border); }
-.md-sidebar--secondary { display: none !important; }
-.md-nav { font-size: 0.66rem; }
+/* ------------------------------------------------------------------ *
+ * Cartes de section. Un seul modèle pour les quatre hubs, écrits à la
+ * main ou générés : titre-lien, description, carte entière cliquable.
+ * ------------------------------------------------------------------ */
+.md-typeset .grid.cards > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.7rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .grid.cards > ul > li {
+  position: relative;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--ops-border);
+  border-radius: 0.5rem;
+  background: var(--ops-panel);
+  box-shadow: none;
+  transition: border-color 100ms linear, background 100ms linear;
+}
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: rgb(255 255 255 / 18%);
+  background: var(--ops-panel-strong);
+}
+.md-typeset .grid.cards > ul > li > hr { display: none; }
+.md-typeset .grid.cards > ul > li > p { margin: 0; }
+.md-typeset .grid.cards > ul > li > p + p {
+  margin-top: 0.35rem;
+  color: var(--ops-muted);
+  font-size: var(--ops-fs-sm);
+}
+.md-typeset .grid.cards > ul > li a {
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+/* Toute la carte est la cible, pas seulement le titre. */
+.md-typeset .grid.cards > ul > li a::after { position: absolute; content: ""; inset: 0; }
+.md-typeset .grid.cards > ul > li:hover a { color: var(--ops-gold); }
+
+/* Diagrammes. Mermaid produit un SVG en width:100% avec un viewBox mais sans
+   hauteur : sans height:auto le ratio ne s'applique pas et il se rend à 0. */
+.md-typeset .mermaid {
+  margin-block: 1.2rem;
+  text-align: center;
+}
+.md-typeset .mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Fil d'Ariane : le dernier maillon est la page courante, non cliquable. */
+.md-path__link--current { color: var(--md-default-fg-color); }
+.md-path__item--current::before { color: var(--ops-muted-2); }
+
+/* ------------------------------------------------------------------ *
+ * Rail droit : sommaire de page.
+ * ------------------------------------------------------------------ */
+.md-sidebar--secondary { font-size: var(--ops-fs-xs); }
+/* Masqué quand il n'apporte rien : planches d'inventaire (HTML brut, non lu
+   par l'extension toc) et pages à une seule section. */
+.md-sidebar--secondary:not(
+  :has(.md-nav--secondary .md-nav__item ~ .md-nav__item)
+) {
+  display: none;
+}
+.md-nav--secondary > .md-nav__title { display: none; }
+.md-nav--secondary .md-nav__link {
+  margin-block: 0;
+  padding-block: 0.32rem;
+  color: var(--ops-muted);
+}
+.md-nav--secondary .md-nav__link:hover { color: var(--md-default-fg-color); }
+.md-nav--secondary .md-nav__link--active { color: var(--ops-gold); }
+
+/* ------------------------------------------------------------------ *
+ * Sidebar gauche. Référence : nextjs.org/docs — aucun fond, aucune
+ * pastille, aucun séparateur, aucun filet. L'état actif est une couleur.
+ * ------------------------------------------------------------------ */
+.md-nav { font-size: var(--ops-fs-sm); line-height: 1.45; }
 .md-nav__title {
   background: transparent !important;
   box-shadow: none !important;
   color: var(--md-default-fg-color) !important;
-  font-size: 0.62rem;
+  font-size: var(--ops-fs-xs);
   font-weight: 700;
 }
-.md-nav__link { margin-block: 0.42rem; }
-.md-nav__link:hover,
-.md-nav__link:focus,
-.md-nav__link--active { color: var(--ops-gold) !important; }
-.md-nav__item--section > .md-nav__link {
+.md-sidebar--primary .md-nav__list { padding: 0; }
+.md-sidebar--primary .md-nav__item { padding: 0; border: 0; }
+
+.md-sidebar--primary .md-nav__link {
+  margin-block: 0;
+  padding: 0.35rem 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ops-muted);
+  transition: color 80ms linear;
+}
+.md-sidebar--primary .md-nav__link:hover,
+.md-sidebar--primary .md-nav__link:focus-visible {
+  background: transparent;
   color: var(--md-default-fg-color);
-  font-size: 0.61rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
 }
+.md-sidebar--primary a.md-nav__link--active { color: var(--ops-gold); }
+
+/* En-tête de section : le titre est un lien, le chevron un bouton séparé. */
+.md-sidebar--primary .md-nav__container {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+}
+.md-sidebar--primary .md-nav__container > a.md-nav__link {
+  flex: 1;
+  color: var(--ops-muted);
+  font-weight: 500;
+}
+.md-sidebar--primary .md-nav__container > label.md-nav__link {
+  flex: 0 0 auto;
+  padding: 0.35rem 0 0.35rem 0.4rem;
+  color: var(--ops-muted-2);
+  cursor: pointer;
+}
+.md-sidebar--primary .md-nav__container > label.md-nav__link:hover {
+  color: var(--md-default-fg-color);
+}
+
+/* Pas de marge de groupe. Elle servait à coller une section à ses enfants,
+   mais tout est replié par défaut : elle ne créait plus que des trous entre
+   des titres nus, pendant qu'Overview et Get started restaient collés. Une
+   seule cadence pour toute la liste ; le chevron marque les sections. */
+
+/* Aucun décalage pour les enfants : chez Next l'enfant est à 2px de sa
+   section. C'est la respiration entre chapitres qui fait le groupe. */
+/* Material pose un margin-bottom: -8px sur le nav imbriqué. Replié, il annule
+   la hauteur résiduelle du nav et la cadence tombe juste. Ouvert, il n'y a plus
+   rien à annuler et il remonte la section suivante : le pas passait à 27 px.
+   On ne le neutralise donc que sur les sections ouvertes. */
+.md-sidebar--primary input.md-nav__toggle:checked ~ .md-nav[data-md-level="1"] {
+  margin-bottom: 0;
+}
+.md-sidebar--primary .md-nav[data-md-level="1"] > .md-nav__list {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: 0;
+}
+.md-sidebar--primary .md-nav[data-md-level="1"] > .md-nav__title { display: none; }
 .md-main__inner:has(.inventory-doc) .md-content { max-width: none; }
 .md-content__inner {
   max-width: 52rem;
   margin: 0 auto 3rem;
   padding: 2rem 1.2rem 0;
 }
-.md-typeset { color: #d5d6da; font-size: 0.72rem; line-height: 1.68; }
+.md-typeset { color: #d5d6da; font-size: var(--ops-fs-body); line-height: 1.7; }
 .md-typeset h1 {
   margin-bottom: 1rem;
-  color: #f2f2f3;
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  color: var(--ops-gold);
+  font-size: var(--ops-fs-h1);
   font-weight: 650;
   letter-spacing: -0.04em;
 }
 .md-typeset h2 {
   margin-top: 2.2rem;
-  color: #ededee;
-  font-size: 1.12rem;
+  color: #ffffff;
+  font-size: var(--ops-fs-h2);
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
-.md-typeset h3 { color: #e7e7ea; font-size: 0.86rem; }
+.md-typeset h3 { color: #e7e7ea; font-size: var(--ops-fs-h3); }
+/* Un lien de contenu doit se voir. La couleur seule ne suffisait pas : elle
+   est à 18/255 du texte courant, et le soulignement doré déclaré ici n'avait
+   jamais de text-decoration-line pour l'appliquer. */
 .md-typeset a {
   color: #e7e7ea;
+  text-decoration: underline;
   text-decoration-color: rgb(251 192 45 / 50%);
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.16em;
 }
-.md-typeset a:hover { color: var(--ops-gold); }
+.md-typeset a:hover {
+  color: var(--ops-gold);
+  text-decoration-color: var(--ops-gold);
+}
+/* Les cibles qui portent déjà leur propre affordance. */
+.md-typeset a.headerlink,
+.md-typeset .grid.cards > ul > li a,
+.md-typeset .tabbed-labels a { text-decoration: none; }
 .md-typeset code {
   border: 1px solid var(--ops-border);
   border-radius: 0.25rem;
   background: var(--ops-panel);
 }
+.md-typeset .md-typeset__table {
+  display: block;
+  width: 100%;
+  margin-block: 1rem;
+  overflow-x: auto;
+}
+.md-typeset .md-typeset__table > table,
 .md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+  margin: 0;
   border: 1px solid var(--ops-border);
   border-radius: 0.4rem;
   box-shadow: none;
+  font-size: var(--ops-fs-sm);
+}
+.md-typeset table:not([class]) th {
+  padding: 0.55rem 0.8rem;
+  background: var(--ops-panel-strong);
+  color: var(--ops-muted);
+  font-size: var(--ops-fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.md-typeset table:not([class]) td {
+  padding: 0.55rem 0.8rem;
+  border-top: 1px solid var(--ops-border);
+  vertical-align: top;
 }
 .brand-board,
 .annotated-screen {
@@ -102,7 +281,7 @@ html { scroll-padding-top: 4.5rem; }
   border-radius: 0.5rem;
   box-shadow: none;
 }
-.md-footer { display: none !important; }
+.md-footer { display: none; }
 
 /* Source-derived inventory, rendered inside the same MkDocs shell. */
 .inventory-doc {
@@ -116,7 +295,7 @@ html { scroll-padding-top: 4.5rem; }
 .inventory-doc .intro {
   margin: 0.65rem 0 0;
   color: var(--inventory-muted);
-  font-size: 0.72rem;
+  font-size: var(--ops-fs-lead);
   line-height: 1.6;
 }
 .inventory-doc section { margin-top: 1.5rem; }
@@ -127,11 +306,11 @@ html { scroll-padding-top: 4.5rem; }
   gap: 1rem;
   margin-bottom: 0.55rem;
 }
-.md-typeset .inventory-doc .section-head h2 { margin: 0; font-size: 0.75rem; }
+.md-typeset .inventory-doc .section-head h2 { margin: 0; font-size: var(--ops-fs-h3); }
 .inventory-doc .section-head p {
   margin: 0;
   color: var(--inventory-muted);
-  font-size: 0.58rem;
+  font-size: var(--ops-fs-xs);
 }
 .inventory-doc .summary {
   display: grid;
@@ -148,10 +327,10 @@ html { scroll-padding-top: 4.5rem; }
 .inventory-doc .summary div:last-child { border-right: 0; }
 .inventory-doc .summary strong,
 .inventory-doc .summary span { display: block; }
-.inventory-doc .summary strong { font-size: 0.95rem; }
+.inventory-doc .summary strong { font-size: var(--ops-fs-stat); }
 .inventory-doc .summary span {
   color: var(--inventory-muted);
-  font-size: 0.48rem;
+  font-size: var(--ops-fs-micro);
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -180,15 +359,20 @@ html { scroll-padding-top: 4.5rem; }
   padding: 0.55rem 0.7rem;
   border-bottom: 1px solid var(--ops-border);
 }
-.md-typeset .inventory-doc .card-head h3 { margin: 0; font-size: 0.62rem; }
+.md-typeset .inventory-doc .card-head h3 { margin: 0; font-size: var(--ops-fs-sm); }
 .inventory-doc .card-head code {
   padding: 0;
   border: 0;
   background: transparent;
   color: var(--inventory-muted-2);
-  font-size: 0.48rem;
+  font-size: var(--ops-fs-micro);
 }
 .inventory-doc .table-wrap { overflow-x: auto; }
+/* Le générateur pose des largeurs de colonne en pourcentages, calées quand les
+   tables se rétractaient au contenu. Table pleine largeur, la répartition auto
+   par contenu est meilleure : on neutralise le calage. */
+.inventory-doc colgroup col { width: auto !important; }
+.inventory-doc .table-wrap .md-typeset__table { margin-block: 0; }
 .md-typeset .inventory-doc table {
   display: table;
   width: 100%;
@@ -197,13 +381,13 @@ html { scroll-padding-top: 4.5rem; }
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  font-size: 0.57rem;
+  font-size: var(--ops-fs-sm);
 }
 .md-typeset .inventory-doc th {
-  padding: 0.4rem 0.7rem;
+  padding: 0.5rem 0.75rem;
   background: var(--ops-panel-strong);
   color: var(--inventory-muted);
-  font-size: 0.45rem;
+  font-size: var(--ops-fs-micro);
   font-weight: 700;
   letter-spacing: 0.05em;
   text-align: left;
@@ -211,36 +395,38 @@ html { scroll-padding-top: 4.5rem; }
   white-space: nowrap;
 }
 .md-typeset .inventory-doc td {
-  padding: 0.42rem 0.7rem;
+  padding: 0.5rem 0.75rem;
   border-top: 1px solid var(--ops-border);
   vertical-align: middle;
 }
 .inventory-doc tbody tr:first-child td { border-top: 0; }
 .inventory-doc tbody tr:hover td { background: rgb(255 255 255 / 2%); }
 .inventory-doc .key {
-  overflow-wrap: anywhere;
+  /* Un identifiant ne se coupe pas au milieu. Il valait 1 caractère de largeur
+     min-content, donc l'algorithme de table lui retirait tout l'espace. */
+  white-space: nowrap;
   color: var(--inventory-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.52rem;
+  font-size: var(--ops-fs-xs);
 }
 .inventory-doc .key.strong { color: var(--inventory-text); }
-.inventory-doc .muted { color: var(--inventory-muted-2); font-size: 0.53rem; }
+.inventory-doc .muted { color: var(--inventory-muted-2); font-size: var(--ops-fs-xs); }
 .inventory-doc .note {
   margin: 0;
   padding: 0.5rem 0.7rem;
   border-top: 1px solid var(--ops-border);
   color: var(--inventory-muted-2);
-  font-size: 0.52rem;
+  font-size: var(--ops-fs-xs);
   line-height: 1.5;
 }
 .inventory-doc .pill {
   display: inline-flex;
   align-items: center;
-  height: 1rem;
-  padding: 0 0.35rem;
+  height: 1.15rem;
+  padding: 0 0.4rem;
   border-radius: 0.2rem;
   color: #fff;
-  font-size: 0.5rem;
+  font-size: var(--ops-fs-micro);
   font-weight: 650;
   white-space: nowrap;
 }
@@ -254,47 +440,13 @@ html { scroll-padding-top: 4.5rem; }
   background: transparent;
   color: var(--inventory-muted);
 }
-.inventory-doc .mark { font-size: 0.65rem; font-weight: 700; }
+.inventory-doc .mark { font-size: var(--ops-fs-lead); font-weight: 700; }
 .inventory-doc .mark.yes { color: #3fb950; }
 .inventory-doc .mark.no { color: var(--inventory-muted-2); }
-.inventory-doc .grid-cards,
-.inventory-doc .hub {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-  gap: 0.65rem;
-}
-.inventory-doc .hub a {
-  display: block;
-  padding: 0.8rem;
-  border: 1px solid var(--ops-border);
-  border-radius: 0.5rem;
-  background: var(--ops-panel);
-  color: var(--inventory-text);
-  text-decoration: none;
-}
-.inventory-doc .hub a:hover {
-  border-color: rgb(255 255 255 / 18%);
-  background: var(--ops-panel-strong);
-}
-.inventory-doc .hub strong,
-.inventory-doc .hub .label,
-.inventory-doc .hub .sub { display: block; }
-.inventory-doc .hub strong { font-size: 1.25rem; }
-.inventory-doc .hub .label {
-  margin-top: 0.1rem;
-  font-size: 0.62rem;
-  font-weight: 650;
-}
-.inventory-doc .hub .sub {
-  margin-top: 0.3rem;
-  color: var(--inventory-muted-2);
-  font-size: 0.52rem;
-  line-height: 1.45;
-}
 .inventory-doc .tokenchip {
   display: inline-block;
-  width: 0.7rem;
-  height: 0.7rem;
+  width: 0.8rem;
+  height: 0.8rem;
   margin-right: 0.3rem;
   border: 1px solid var(--ops-border);
   border-radius: 0.15rem;
@@ -302,8 +454,8 @@ html { scroll-padding-top: 4.5rem; }
 }
 .inventory-doc .bar {
   position: relative;
-  min-width: 3.5rem;
-  height: 0.3rem;
+  min-width: 5rem;
+  height: 0.4rem;
   overflow: hidden;
   border-radius: 0.15rem;
   background: var(--ops-panel-strong);
@@ -321,7 +473,7 @@ html { scroll-padding-top: 4.5rem; }
   gap: 0.7rem;
   margin-top: 0.5rem;
   color: var(--inventory-muted-2);
-  font-size: 0.52rem;
+  font-size: var(--ops-fs-xs);
 }
 
 @media screen and (min-width: 76.25em) {
@@ -330,6 +482,8 @@ html { scroll-padding-top: 4.5rem; }
     display: none;
   }
   .md-content:has(.inventory-doc) .md-content__inner { max-width: 68rem; }
+  /* Le pager s'aligne sur la colonne de contenu, pas sur le bord de fenêtre. */
+  .md-footer__inner { padding-left: calc(13.5rem + 1.2rem); }
 }
 @media screen and (max-width: 60em) {
   .md-sidebar--primary { border-right: 0; }

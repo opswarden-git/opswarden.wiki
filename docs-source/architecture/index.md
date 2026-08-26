@@ -4,6 +4,23 @@ OpsWarden is a modular hexagonal monolith. Business rules stay in one Rust
 process; web and desktop clients consume the same HTTP and WebSocket contracts.
 The cloud showcase remains in the separate `opswarden-ops` repository.
 
+<div class="grid cards" markdown>
+
+-   **[Data model](../reference/data-model.md)**
+
+    Entity relations, migrations and the invariants worth protecting.
+
+-   **[Data and lifecycles](../inventory/data.md)**
+
+    The forward-only migration ledger and the state machines it enforces.
+
+-   **[Events and realtime](../inventory/events.md)**
+
+    Domain events, the scope each one is delivered to, and the matching
+    WebSocket frame.
+
+</div>
+
 ## Dependency rule
 
 ```mermaid
