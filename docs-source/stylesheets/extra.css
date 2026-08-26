@@ -152,7 +152,10 @@ html { scroll-padding-top: 4.5rem; }
   background: transparent;
   color: var(--md-default-fg-color);
 }
-.md-sidebar--primary a.md-nav__link--active { color: var(--ops-gold); }
+/* Pas de sélecteur de balise : dans le tiroir mobile la page courante est un
+   <label> (il déplie le sommaire de la page), pas un <a>. Restreinte aux <a>,
+   la règle laissait la page courante en blanc sur mobile et dorée sur desktop. */
+.md-sidebar--primary .md-nav .md-nav__link--active { color: var(--ops-gold); }
 
 /* En-tête de section : le titre est un lien, le chevron un bouton séparé. */
 .md-sidebar--primary .md-nav__container {
@@ -195,7 +198,9 @@ html { scroll-padding-top: 4.5rem; }
   padding-left: 0;
   border-left: 0;
 }
-.md-sidebar--primary .md-nav[data-md-level="1"] > .md-nav__title { display: none; }
+/* Ne pas masquer ce titre : dans le tiroir mobile c'est le bouton « ← retour »
+   qui remonte d'un niveau. Masqué, on entrait dans une section sans pouvoir
+   en ressortir. Material le cache déjà tout seul sur le rail desktop. */
 .md-main__inner:has(.inventory-doc) .md-content { max-width: none; }
 .md-content__inner {
   max-width: 52rem;
@@ -482,10 +487,21 @@ html { scroll-padding-top: 4.5rem; }
     display: none;
   }
   .md-content:has(.inventory-doc) .md-content__inner { max-width: 68rem; }
-  /* Le pager s'aligne sur la colonne de contenu, pas sur le bord de fenêtre. */
-  .md-footer__inner { padding-left: calc(13.5rem + 1.2rem); }
 }
 @media screen and (max-width: 60em) {
-  .md-sidebar--primary { border-right: 0; }
   .md-content__inner { padding-inline: 1rem; }
+}
+
+/* Sous ce seuil, Material passe la navigation en tiroir : son conteneur n'a
+   plus le retrait du rail, et mon padding horizontal nul collait le texte au
+   bord. On le rend au lien lui-même. */
+@media screen and (max-width: 76.2344em) {
+  .md-sidebar--primary { border-right: 0; }
+  .md-sidebar--primary .md-nav__link,
+  .md-sidebar--primary .md-nav__title {
+    padding-inline: 0.8rem;
+  }
+  .md-sidebar--primary .md-nav__container > label.md-nav__link {
+    padding-inline: 0.4rem 0.8rem;
+  }
 }
