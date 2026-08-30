@@ -18,12 +18,12 @@ The system enforces strict inward dependency flow. Domain models contain zero ex
 
 | Layer | Path | Responsibilities | Invariants |
 | :--- | :--- | :--- | :--- |
-| **Domain** | [server/src/domain/](file:///home/tco/Bureau/opswarden/opswarden/server/src/domain) | Pure models, lifecycle state machines, domain events, stable error codes | No HTTP, SQL, or transport dependencies |
-| **Ports** | [server/src/ports/](file:///home/tco/Bureau/opswarden/opswarden/server/src/ports) | Trait definitions required by application use cases | Pure Rust interfaces |
-| **App** | [server/src/app/](file:///home/tco/Bureau/opswarden/opswarden/server/src/app) | Authorization-aware use case orchestration | Executes database transactions and emits events |
-| **Adapters** | [server/src/adapters/](file:///home/tco/Bureau/opswarden/opswarden/server/src/adapters) | PostgreSQL SQLx queries, Tokio event bus, AES-GCM credential vault | Implements port traits; no business policy |
-| **Handlers** | [server/src/handlers/](file:///home/tco/Bureau/opswarden/opswarden/server/src/handlers) | Axum REST routes, JSON serialization, WebSocket frame dispatch | Thin transport mapping |
-| **Client** | [client-web/](file:///home/tco/Bureau/opswarden/opswarden/client-web) | UI components, local query caching, responsive rendering | Never dictates server-side business rules |
+| **Domain** | [server/src/domain/](https://github.com/opswarden-git/opswarden/tree/main/server/src/domain) | Pure models, lifecycle state machines, domain events, stable error codes | No HTTP, SQL, or transport dependencies |
+| **Ports** | [server/src/ports/](https://github.com/opswarden-git/opswarden/tree/main/server/src/ports) | Trait definitions required by application use cases | Pure Rust interfaces |
+| **App** | [server/src/app/](https://github.com/opswarden-git/opswarden/tree/main/server/src/app) | Authorization-aware use case orchestration | Executes database transactions and emits events |
+| **Adapters** | [server/src/adapters/](https://github.com/opswarden-git/opswarden/tree/main/server/src/adapters) | PostgreSQL SQLx queries, Tokio event bus, AES-GCM credential vault | Implements port traits; no business policy |
+| **Handlers** | [server/src/handlers/](https://github.com/opswarden-git/opswarden/tree/main/server/src/handlers) | Axum REST routes, JSON serialization, WebSocket frame dispatch | Thin transport mapping |
+| **Client** | [client-web/](https://github.com/opswarden-git/opswarden/tree/main/client-web) | UI components, local query caching, responsive rendering | Never dictates server-side business rules |
 
 ---
 
@@ -80,4 +80,4 @@ opswarden/
 └── docs/                       # Architectural Decision Records (ADRs)
 ```
 
-For complete relational data model details, inspect [data-model.md](../reference/data-model.md) and [WEBSOCKET_SPEC.md](file:///home/tco/Bureau/opswarden/opswarden/WEBSOCKET_SPEC.md).
+For complete relational data model details, inspect [data-model.md](../reference/data-model.md) and [WEBSOCKET_SPEC.md](https://github.com/opswarden-git/opswarden/tree/main/WEBSOCKET_SPEC.md).

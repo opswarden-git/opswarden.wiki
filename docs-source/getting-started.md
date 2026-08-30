@@ -11,9 +11,9 @@ Ensure you have the following tools installed:
 | Tool | Version / Requirement | Purpose |
 | :--- | :--- | :--- |
 | **Docker & Docker Compose** | 20.10+ / Compose v2 | Complete stack execution (Database, Backend, Web, Desktop packager) |
-| **Rust** | 1.80+ | Native backend development ([server/](file:///home/tco/Bureau/opswarden/opswarden/server)) |
-| **Node.js & npm** | Node v20+ / npm v10+ | Web client & tooling ([client-web/](file:///home/tco/Bureau/opswarden/opswarden/client-web)) |
-| **Tauri Prerequisites** | System C compiler & webkit2gtk | Desktop application development ([client-desktop/](file:///home/tco/Bureau/opswarden/opswarden/client-desktop)) |
+| **Rust** | 1.80+ | Native backend development ([server/](https://github.com/opswarden-git/opswarden/tree/main/server)) |
+| **Node.js & npm** | Node v20+ / npm v10+ | Web client & tooling ([client-web/](https://github.com/opswarden-git/opswarden/tree/main/client-web)) |
+| **Tauri Prerequisites** | System C compiler & webkit2gtk | Desktop application development ([client-desktop/](https://github.com/opswarden-git/opswarden/tree/main/client-desktop)) |
 
 ---
 
@@ -58,7 +58,7 @@ curl http://localhost:8081/en
 
 ## Local Component Development
 
-### 1. Backend Server ([server/](file:///home/tco/Bureau/opswarden/opswarden/server))
+### 1. Backend Server ([server/](https://github.com/opswarden-git/opswarden/tree/main/server))
 
 ```bash
 cd server
@@ -68,7 +68,7 @@ cargo clippy --all-targets -- -D warnings   # Run linter
 cargo fmt --check                           # Verify code formatting
 ```
 
-### 2. Web Application ([client-web/](file:///home/tco/Bureau/opswarden/opswarden/client-web))
+### 2. Web Application ([client-web/](https://github.com/opswarden-git/opswarden/tree/main/client-web))
 
 ```bash
 # Run commands from the repository root
@@ -79,7 +79,7 @@ npm run typecheck --workspace client-web     # TypeScript verification
 npm run test --workspace client-web          # Vitest test suite
 ```
 
-### 3. Desktop Application ([client-desktop/](file:///home/tco/Bureau/opswarden/opswarden/client-desktop))
+### 3. Desktop Application ([client-desktop/](https://github.com/opswarden-git/opswarden/tree/main/client-desktop))
 
 ```bash
 just desktop-dev                             # Start Tauri application in URL dev mode
@@ -94,4 +94,4 @@ The project enforces strict code coverage and quality thresholds before any pull
 - **Rust Backend**: Monitored via Tarpaulin (`just coverage`). Source-line coverage must exceed **70%**.
 - **Web Frontend**: Enforced via ESLint 9 Core Web Vitals and Vitest (`npm run test:coverage`). Statement/Function coverage must exceed **65%** and Branch coverage **55%**.
 
-For detailed contribution workflows and Definition of Done, consult [HOWTOCONTRIBUTE.md](file:///home/tco/Bureau/opswarden/opswarden/HOWTOCONTRIBUTE.md) or the [Contributing Guide](contributing/index.md).
+For detailed contribution workflows and Definition of Done, consult [HOWTOCONTRIBUTE.md](https://github.com/opswarden-git/opswarden/tree/main/HOWTOCONTRIBUTE.md) or the [Contributing Guide](contributing/index.md).

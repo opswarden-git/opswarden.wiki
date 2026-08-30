@@ -1,6 +1,6 @@
 # Design System Reference
 
-This document mirrors the canonical technical tokens and primitives defined in [DESIGN_SYSTEM.md](file:///home/tco/Bureau/opswarden/opswarden/DESIGN_SYSTEM.md). All variables are declared on `:root` in [globals.css](file:///home/tco/Bureau/opswarden/opswarden/client-web/app/globals.css).
+This document mirrors the canonical technical tokens and primitives defined in [DESIGN_SYSTEM.md](https://github.com/opswarden-git/opswarden/tree/main/DESIGN_SYSTEM.md). All variables are declared on `:root` in [globals.css](https://github.com/opswarden-git/opswarden/tree/main/client-web/app/globals.css).
 
 ---
 
@@ -45,5 +45,5 @@ Radius identifies component semantics. Tokens follow standard Primer scales:
 ## Verification & Tests
 
 Design tokens and primitive contracts are automatically validated by:
-- [design-tokens.test.ts](file:///home/tco/Bureau/opswarden/opswarden/client-web/app/design-tokens.test.ts)
-- [state-encoding.test.ts](file:///home/tco/Bureau/opswarden/opswarden/client-web/components/state-encoding.test.ts)
+- [design-tokens.test.ts](https://github.com/opswarden-git/opswarden/tree/main/client-web/app/design-tokens.test.ts)
+- [state-encoding.test.ts](https://github.com/opswarden-git/opswarden/tree/main/client-web/components/state-encoding.test.ts)

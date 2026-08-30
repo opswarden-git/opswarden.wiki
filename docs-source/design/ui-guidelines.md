@@ -1,6 +1,6 @@
 # UI Guidelines
 
-This document mirrors the UI guidelines defined in [UI_GUIDELINES.md](file:///home/tco/Bureau/opswarden/opswarden/UI_GUIDELINES.md).
+This document mirrors the UI guidelines defined in [UI_GUIDELINES.md](https://github.com/opswarden-git/opswarden/tree/main/UI_GUIDELINES.md).
 
 ---
 
@@ -23,8 +23,8 @@ OpsWarden provides a dark, calm, and high-density operational environment. Respo
 
 | Component | Shared Primitive | Contract |
 | :--- | :--- | :--- |
-| **Buttons** | [Button.tsx](file:///home/tco/Bureau/opswarden/opswarden/client-web/components/ui/Button.tsx) | Primary, Secondary, Ghost, Danger variants |
-| **Alerts** | [Alert.tsx](file:///home/tco/Bureau/opswarden/opswarden/client-web/components/ui/Alert.tsx) | Info, Success, Warning, Danger tones |
-| **Status Badge** | [StatusBadge.tsx](file:///home/tco/Bureau/opswarden/opswarden/client-web/components/ui/StatusBadge.tsx) | Opaque panel with icon + text label |
-| **Dialog Shell** | [Dialog.tsx](file:///home/tco/Bureau/opswarden/opswarden/client-web/components/ui/Dialog.tsx) | Radix accessibility overlay with desktop modal & mobile sheet support |
-| **Confirmation** | [ConfirmDialog.tsx](file:///home/tco/Bureau/opswarden/opswarden/client-web/components/ui/ConfirmDialog.tsx) | Names target resource & explicit consequence |
+| **Buttons** | [Button.tsx](https://github.com/opswarden-git/opswarden/tree/main/client-web/components/ui/Button.tsx) | Primary, Secondary, Ghost, Danger variants |
+| **Alerts** | [Alert.tsx](https://github.com/opswarden-git/opswarden/tree/main/client-web/components/ui/Alert.tsx) | Info, Success, Warning, Danger tones |
+| **Status Badge** | [StatusBadge.tsx](https://github.com/opswarden-git/opswarden/tree/main/client-web/components/ui/StatusBadge.tsx) | Opaque panel with icon + text label |
+| **Dialog Shell** | [Dialog.tsx](https://github.com/opswarden-git/opswarden/tree/main/client-web/components/ui/Dialog.tsx) | Radix accessibility overlay with desktop modal & mobile sheet support |
+| **Confirmation** | [ConfirmDialog.tsx](https://github.com/opswarden-git/opswarden/tree/main/client-web/components/ui/ConfirmDialog.tsx) | Names target resource & explicit consequence |
