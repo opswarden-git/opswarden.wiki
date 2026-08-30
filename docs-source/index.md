@@ -1,61 +1,60 @@
-# Overview
+# OpsWarden Documentation
 
-OpsWarden coordinates incidents, releases and automated responses in one shared
-operational workspace. This wiki carries three kinds of page: written guides,
-the four contracts the repository owns, and boards generated from the source
-tree every time the portal is built. A generated board can never drift from the
-code, because it is read from it.
+Welcome to the **OpsWarden** documentation. OpsWarden is an open-source, real-time incident response and safe release coordination platform designed for Cloud-Native technical teams.
 
-Everything below is one click away. The sidebar holds the same map, and search
-covers guides and generated boards alike.
+---
 
-## [Get started](getting-started.md)
+## Core Capabilities
 
-Run the pinned stack with Docker, verify the delivery end to end, then work on
-the server, the web client or the desktop shell on its own.
+```mermaid
+graph LR
+    Incidents[Incident Response<br/>War Room & Presence] --> Platform[OpsWarden Engine<br/>Rust & PostgreSQL]
+    Releases[Release Coordination<br/>Step Validation & Incident Locks] --> Platform
+    Automations[Action→REAction<br/>Webhooks & Rule Engine] --> Platform
+    Platform --> WebApp[Next.js Web Client]
+    Platform --> DesktopApp[Tauri Desktop Client]
+```
 
-## [Product](inventory/index.md)
+- **Real-Time Incident Response**: Triage and resolve incidents in shared operational War Rooms with live responder presence, timeline history, and atomic updates.
+- **Safe Release Coordination**: Validate release deployments step-by-step with automatic safety blocks whenever active incidents put deployments at risk.
+- **Action→REAction Engine**: Automate operational workflows via durable rule evaluation triggered by GitHub, GitLab, Alertmanager, or custom Webhooks.
+- **Unified Multi-Client Access**: Experience high-performance interactions across web and desktop platforms powered by a single Rust backend.
 
-- [Roles and permissions](inventory/capabilities.md) — which of the three roles
-  may do what, cell by cell.
-- [Conversations](inventory/conversations.md) — what the war room and direct
-  messages each support.
-- [Automations](inventory/automations.md) — the services that can trigger a
-  rule, and what a rule can run back.
+---
 
-## [Architecture](architecture/index.md)
+## Explore by Section
 
-- [Data model](reference/data-model.md) — the tables, their relations and the
-  invariants a migration must not break.
-- [Data and lifecycles](inventory/data.md) — the migration ledger and the state
-  machines it enforces.
-- [Events and realtime](inventory/events.md) — which event reaches whom, and on
-  which WebSocket frame.
+<div class="grid cards" markdown>
 
-## [API reference](reference/index.md)
+-   **[Getting Started](getting-started.md)**
 
-- [REST API](reference/rest-api.md) — endpoints, access levels and the stable
-  error contract.
-- [WebSocket protocol](reference/websocket.md) — envelopes, scopes,
-  authorization and reconnection.
-- [HTTP routes](inventory/api.md) — every route the router actually exposes.
-- [Error catalogue](inventory/errors.md) — every error variant, its code and the
-  HTTP status it produces.
+    Set up your environment, launch the stack with Docker Compose, and run your first incident workflow.
 
-## [Interface](design/index.md)
+-   **[Architecture](architecture/index.md)**
 
-- [UI guidelines](design/ui-guidelines.md) — layout, interaction, accessibility
-  and the review checklist.
-- [Design system](design/design-system.md) — colour, type, spacing and the brand
-  assets.
-- [Primitives and tokens](inventory/ui.md) — the shared components and the
-  tokens declared on `:root`.
-- [Copy budget](inventory/i18n.md) — how much prose each screen may carry, per
-  locale.
-- [DOM contracts](inventory/contracts.md) — the attributes the end-to-end suite
-  selects.
+    Learn about the hexagonal monolith design, domain boundaries, state persistence, and WebSocket event propagation.
 
-## [Contributing](contributing/index.md)
+-   **[Design System & UI Guidelines](design/index.md)**
 
-Repository layout, the checks each area must pass before a pull request, branch
-naming and the definition of done.
+    Explore visual guidelines, color scales, semantic tokens, WCAG 2.2 AA accessibility contracts, and shared component primitives.
+
+-   **[API & Protocol Reference](reference/index.md)**
+
+    Inspect complete REST API endpoints, real-time WebSocket event specifications, and the relational database schema.
+
+-   **[Contributing](contributing/index.md)**
+
+    Review code standards, testing requirements, workflow conventions, and the Definition of Done.
+
+</div>
+
+---
+
+## Canonical Contracts & Source References
+
+The platform enforces strict technical invariants documented in the source repository:
+
+- [Design System](design/design-system.md) — Technical tokens, color palettes, border weights, and radius rules.
+- [UI Guidelines](design/ui-guidelines.md) — Interface hierarchy, WCAG 2.2 Level AA accessibility, and responsive state grammar.
+- [WebSocket Protocol](reference/websocket.md) — Real-time frame formats, delivery scopes, and reconnection logic.
+- [Contributing Guide](contributing/index.md) — Contribution guidelines, architecture layers, and test suites.

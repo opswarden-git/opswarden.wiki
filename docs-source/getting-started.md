@@ -1,145 +1,97 @@
-# Get started
+# Getting Started
 
-## Requirements
+This guide walks you through setting up and running **OpsWarden** on your local machine using Docker Compose or native development tools.
 
-The shortest path needs Docker with Compose. Native development additionally
-needs Rust, Node.js and npm. Desktop development needs the
-[Tauri system dependencies](https://v2.tauri.app/start/prerequisites/) for your
-operating system.
+---
 
-## Run the complete stack
+## Prerequisites
 
-Clone over HTTPS or SSH, then create the local environment file:
+Ensure you have the following tools installed:
 
-=== "HTTPS"
+| Tool | Version / Requirement | Purpose |
+| :--- | :--- | :--- |
+| **Docker & Docker Compose** | 20.10+ / Compose v2 | Complete stack execution (Database, Backend, Web, Desktop packager) |
+| **Rust** | 1.80+ | Native backend development ([server/](file:///home/tco/Bureau/opswarden/opswarden/server)) |
+| **Node.js & npm** | Node v20+ / npm v10+ | Web client & tooling ([client-web/](file:///home/tco/Bureau/opswarden/opswarden/client-web)) |
+| **Tauri Prerequisites** | System C compiler & webkit2gtk | Desktop application development ([client-desktop/](file:///home/tco/Bureau/opswarden/opswarden/client-desktop)) |
 
-    ```bash
-    git clone https://github.com/opswarden-git/opswarden.git
-    cd opswarden
-    cp .env.example .env
-    ```
+---
 
-=== "SSH"
+## Quick Start (Docker Compose)
 
-    ```bash
-    git clone git@github.com:opswarden-git/opswarden.git
-    cd opswarden
-    cp .env.example .env
-    ```
-
-Review `OPSWARDEN_KICKOFF_TOKEN` and `DATABASE_URL` in `.env`, then start every
-delivery service:
+Clone the repository and launch the full operational stack:
 
 ```bash
+git clone https://github.com/opswarden-git/opswarden.git
+cd opswarden
+cp .env.example .env
 docker compose up --build
 ```
 
-Compose starts PostgreSQL, the Rust server, a build-only desktop packager and
-the Next.js client. The packager writes Linux packages to `./artifacts`.
+Compose provisions and links four core services:
 
-| Service                   | Address                                             |
-| ------------------------- | --------------------------------------------------- |
-| Web application           | `http://localhost:8081/en` or `/fr`                 |
-| REST and WebSocket server | `http://localhost:8080`                             |
-| PostgreSQL                | `localhost:5433`                                    |
-| Desktop downloads         | `/client.deb` and `/client.AppImage` on the web app |
+| Service | Endpoint | Description |
+| :--- | :--- | :--- |
+| **Web Client** | `http://localhost:8081` | Next.js web application (`/en` and `/fr`) |
+| **Backend API** | `http://localhost:8080` | Rust Axum REST and WebSocket server |
+| **PostgreSQL** | `localhost:5433` | Relational database engine |
+| **Desktop Artifacts** | `./artifacts/` | Compiled Linux AppImage and DEB packages |
 
-If port `8081` is unavailable, expose another host port:
+---
 
-```bash
-CLIENT_WEB_PORT=8091 docker compose up --build
-```
+## Verifying Local Health
 
-## Verify the delivery
+After starting the stack, verify that each layer is responsive:
 
 ```bash
-curl http://localhost:8080/health      # -> {"status":"ok"}
-curl http://localhost:8080/about.json  # -> service catalogue + SHA-256 token
-curl http://localhost:8081/en          # -> web UI; French lives at /fr
-curl -I http://localhost:8081/client.deb
-curl -I http://localhost:8081/client.AppImage
+# Check Rust API health
+curl http://localhost:8080/health
+
+# Check localized automation catalog & server metadata
+curl http://localhost:8080/about.json
+
+# Check Web Application accessibility
+curl http://localhost:8081/en
 ```
 
-## Desktop application
+---
 
-The Tauri shell reuses the web UI and adds tray behavior plus native
-notifications without bundling a second Chromium runtime. Run it against the
-local web client during development:
+## Local Component Development
+
+### 1. Backend Server ([server/](file:///home/tco/Bureau/opswarden/opswarden/server))
 
 ```bash
-just desktop-dev
+cd server
+cargo run                                   # Start API server on http://localhost:8080
+cargo test                                  # Execute Rust unit and integration tests
+cargo clippy --all-targets -- -D warnings   # Run linter
+cargo fmt --check                           # Verify code formatting
 ```
 
-Build and exercise the Linux delivery through Compose:
+### 2. Web Application ([client-web/](file:///home/tco/Bureau/opswarden/opswarden/client-web))
 
 ```bash
-docker compose up --build
-curl -I http://localhost:8081/client.deb
-curl -I http://localhost:8081/client.AppImage
-sudo apt install ./artifacts/OpsWarden_amd64.deb
-./artifacts/client.AppImage
+# Run commands from the repository root
+npm ci
+npm run dev --workspace client-web           # Start dev server on http://localhost:4242
+npm run build --workspace client-web         # Build production web bundle
+npm run typecheck --workspace client-web     # TypeScript verification
+npm run test --workspace client-web          # Vitest test suite
 ```
 
-The AppImage smoke test is independently reproducible:
+### 3. Desktop Application ([client-desktop/](file:///home/tco/Bureau/opswarden/opswarden/client-desktop))
 
 ```bash
-sh tooling/smoke_compose_appimage.sh
+just desktop-dev                             # Start Tauri application in URL dev mode
 ```
 
-Tagged releases rebuild and publish the desktop artifacts through CI.
+---
 
-## Work on one part
+## Quality & Test Gates
 
-=== "Server"
+The project enforces strict code coverage and quality thresholds before any pull request is merged:
 
-    ```bash
-    cd server
-    cargo run                                   # http://localhost:8080
-    cargo test                                  # unit + integration tests
-    cargo clippy --all-targets -- -D warnings   # lint
-    cargo fmt                                   # format
-    ```
+- **Rust Backend**: Monitored via Tarpaulin (`just coverage`). Source-line coverage must exceed **70%**.
+- **Web Frontend**: Enforced via ESLint 9 Core Web Vitals and Vitest (`npm run test:coverage`). Statement/Function coverage must exceed **65%** and Branch coverage **55%**.
 
-=== "Web"
-
-    Run these commands from the repository root:
-
-    ```bash
-    npm ci
-    npm run dev --workspace client-web           # http://localhost:4242
-    npm run build --workspace client-web
-    npm run lint --workspace client-web          # ESLint, blocking
-    npm run format:check --workspace client-web  # Prettier, check only
-    npm run typecheck --workspace client-web     # TypeScript, no emit
-    npm run test --workspace client-web          # Vitest
-    npm run test:coverage --workspace client-web # Vitest + V8 gate
-    ```
-
-=== "Desktop"
-
-    ```bash
-    just desktop-dev
-    # or build Linux artifacts with Compose
-    docker compose up --build client_desktop
-    ```
-
-## Coverage and quality gates
-
-`just coverage` runs the complete Rust test suite through Tarpaulin while
-reporting only runtime code under `server/src`. It excludes `main.rs` and test
-functions, enforces 70% source-line coverage, and produces JSON, HTML, LCOV, XML
-and a verified source-only summary. CI publishes the reports after every merge
-to `main`.
-
-The web gate uses the flat ESLint 9 configuration in
-`client-web/eslint.config.mjs`, based on Next.js Core Web Vitals. Errors are
-blocking, warnings remain visible, and generated `.next` and coverage output is
-ignored. Vitest measures runtime source under `components`, `i18n`, `lib` and
-`store`, excluding tests and type-only modules. CI enforces at least 70% line,
-65% statement/function and 55% branch coverage.
-
-## Before opening a pull request
-
-Run the checks for the area you changed. The full command set, branch naming and
-Definition of Done live in [Contributing](contributing/index.md). CI is the final
-gate; local success is not a substitute for the protected branch checks.
+For detailed contribution workflows and Definition of Done, consult [HOWTOCONTRIBUTE.md](file:///home/tco/Bureau/opswarden/opswarden/HOWTOCONTRIBUTE.md) or the [Contributing Guide](contributing/index.md).
