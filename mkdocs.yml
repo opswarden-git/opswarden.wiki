@@ -27,6 +27,7 @@ theme:
 nav:
   - Overview: index.md
   - Get started: getting-started.md
+  - Integrations and demo: integrations.md
   - Product:
       - Product overview: inventory/index.md
       - Roles and permissions: inventory/capabilities.md
