@@ -80,4 +80,4 @@ opswarden/
 └── docs/                       # Architectural Decision Records (ADRs)
 ```
 
-For complete relational data model details, inspect [data-model.md](../reference/data-model.md) and [WEBSOCKET_SPEC.md](https://github.com/opswarden-git/opswarden/tree/main/WEBSOCKET_SPEC.md).
+For complete relational data model details, inspect [data-model.md](../reference/data-model.md) and the [WebSocket protocol](../reference/websocket.md).
